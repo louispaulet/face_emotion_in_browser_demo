@@ -8,7 +8,7 @@
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1 --port 5173",
     "vendor:models": "node scripts/vendor-models.mjs",
-    "deploy": "npm run build && gh-pages -d dist",
+    "deploy": "npm run build && gh-pages -d dist --cname face-classifier.thefrenchartist.dev",
     "test": "npm run build"
   },
   "dependencies": {

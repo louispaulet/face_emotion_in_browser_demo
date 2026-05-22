@@ -32,7 +32,7 @@ make up
 The dev server runs on:
 
 ```text
-http://127.0.0.1:5173/face_emotion_in_browser_demo/
+http://127.0.0.1:5173/#/
 ```
 
 ## Install Commands
@@ -132,7 +132,22 @@ CDN-hosted model assets are not used in the final app. If a CDN path is used tem
 
 ## GitHub Pages
 
-The Vite `base` is configured as `/face_emotion_in_browser_demo/`, inferred from the GitHub repository name.
+The Vite `base` is configured as `/` for the custom domain:
+
+```text
+https://face-classifier.thefrenchartist.dev/
+```
+
+The app uses hash routes so static GitHub Pages hosting can serve every page:
+
+- `/#/` for the demo
+- `/#/about` for the about page
+
+The custom domain is stored in `public/CNAME`, and the deploy script also passes:
+
+```sh
+gh-pages -d dist --cname face-classifier.thefrenchartist.dev
+```
 
 First-time deployment:
 
@@ -140,12 +155,13 @@ First-time deployment:
 2. Open the repository settings on GitHub.
 3. Go to Pages.
 4. Select the `gh-pages` branch as the Pages source.
-5. Save the Pages settings.
+5. Confirm the custom domain is `face-classifier.thefrenchartist.dev`.
+6. Save the Pages settings.
 
 The deploy script builds `dist` and publishes it with:
 
 ```sh
-gh-pages -d dist
+gh-pages -d dist --cname face-classifier.thefrenchartist.dev
 ```
 
 ## Development Notes
